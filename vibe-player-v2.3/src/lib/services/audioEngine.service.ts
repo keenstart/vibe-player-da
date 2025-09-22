@@ -48,6 +48,13 @@ class AudioEngineService {
   private _testLoopSafeguard = 0;
   private readonly _TEST_MAX_LOOP_ITERATIONS = 1000;
 
+  public togglePlayPause = (): void => {
+    if (this.isPlaying) {
+      this.pause();
+    } else {
+      this.play();
+    }
+  };
   public unlockAudio = async (): Promise<void> => {
     const ctx = this._getAudioContext();
     if (ctx.state === "suspended") {
